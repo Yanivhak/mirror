@@ -1,211 +1,164 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="he">
+<html dir="ltr" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mirror</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0b0d;
-    --ink:#e7e3da;
-    --dim:#5f6873;
-    --accent:#7fd1c4;     /* cold digital cyan, low-key */
-    --warn:#d98a6a;       /* warm ember for the human turn */
-    --line:#171a1f;
-  }
+  :root{ --bg:#070809; --ink:#d9d5cc; --dim:#4a525c; --accent:#74d0c2; --warn:#dd8b69; --line:#13161a; --red:#d36b6b; }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"JetBrains Mono",ui-monospace,monospace;
-    min-height:100dvh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:7vh 6vw;
-    overflow-x:hidden;
-    position:relative;
-  }
-  /* scanline + grain atmosphere */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
-    background:repeating-linear-gradient(
-      0deg, rgba(127,209,196,.025) 0px, rgba(127,209,196,.025) 1px,
-      transparent 1px, transparent 3px);
-    mix-blend-mode:screen;
-  }
-  body::after{
-    content:"";position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.04;
+  body{ background:var(--bg); color:var(--ink); font-family:"JetBrains Mono",ui-monospace,monospace;
+    min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:6vh 7vw; overflow-x:hidden; position:relative; }
+  body::before{ content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:repeating-linear-gradient(0deg,rgba(116,208,194,.022) 0px,rgba(116,208,194,.022) 1px,transparent 1px,transparent 3px); mix-blend-mode:screen;}
+  body::after{ content:"";position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.05;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    animation:grain 6s steps(6) infinite;
-  }
-  @keyframes grain{
-    0%,100%{transform:translate(0,0)}
-    20%{transform:translate(-4%,3%)}
-    40%{transform:translate(3%,-5%)}
-    60%{transform:translate(-2%,2%)}
-    80%{transform:translate(4%,-3%)}
-  }
-  main{position:relative;z-index:3;width:100%;max-width:640px}
-  .feed{display:flex;flex-direction:column;gap:1.05rem;font-size:1.02rem;line-height:1.65}
-  .row{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
-  .row.show{opacity:1;transform:none}
-  .scan{color:var(--dim);letter-spacing:.04em;font-size:.9rem}
-  .data{color:var(--accent)}
-  .data .k{color:var(--dim)}
-  .obs{color:var(--ink)}
-  .obs .em{color:var(--accent)}
-  .live{color:var(--dim);font-size:.92rem}
-  .live b{color:var(--accent);font-weight:500}
-  .turn{
-    font-family:"Frank Ruhl Libre",serif;
-    color:var(--warn);
-    font-size:1.5rem;
-    line-height:1.55;
-    font-weight:300;
-    margin-top:1.6rem;
-  }
-  .turn .strong{font-weight:500}
-  .sig{
-    margin-top:2.4rem;color:var(--dim);font-size:.82rem;letter-spacing:.05em;
-    border-top:1px solid var(--line);padding-top:1.1rem;
-  }
-  .sig .title{font-family:"Frank Ruhl Libre",serif;color:var(--ink);font-size:.95rem}
-  .caret{display:inline-block;width:.55ch;height:1.05em;background:var(--accent);
-    vertical-align:-.15em;margin-inline-start:.25ch;animation:blink 1.05s steps(1) infinite}
+    animation:grain 5s steps(5) infinite;}
+  @keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(-2%,3%)}}
+  main{position:relative;z-index:3;width:100%;max-width:560px}
+  .head{color:var(--dim);font-size:.78rem;letter-spacing:.22em;margin-bottom:1.7rem;text-transform:uppercase}
+  .head .blink{animation:blink 1.05s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
-  @media (prefers-reduced-motion: reduce){
-    .row{opacity:1;transform:none;transition:none}
-    body::after{animation:none}
-    .caret{animation:none}
-  }
+  .feed{display:flex;flex-direction:column;gap:.78rem;font-size:.97rem;line-height:1.55}
+  .ln{opacity:0;transition:opacity .3s ease}
+  .ln.show{opacity:1}
+  .dim{color:var(--dim)}
+  .acc{color:var(--accent)}
+  .task{color:var(--ink);font-size:1.05rem;line-height:1.5}
+  .count{font-family:"JetBrains Mono";font-weight:700;font-size:3.4rem;color:var(--accent);
+    letter-spacing:.04em;margin:.4rem 0;line-height:1;transition:color .3s}
+  .count.pulse{animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.45}}
+  .verdict{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;font-weight:300;line-height:1.45;font-style:italic}
+  .verdict.caught{color:var(--red)}
+  .verdict.held{color:var(--accent)}
+  .hash{font-family:"JetBrains Mono";font-weight:700;font-size:clamp(1.4rem,7vw,2.3rem);
+    color:var(--accent);letter-spacing:.12em;word-break:break-all;margin:.5rem 0;
+    user-select:all;-webkit-user-select:all;text-shadow:0 0 18px rgba(116,208,194,.25)}
+  .gpu{color:var(--dim);font-size:.9rem}
+  .turn{font-family:"Newsreader",Georgia,serif;color:var(--warn);font-size:1.6rem;font-weight:300;
+    line-height:1.45;margin-top:2.1rem;letter-spacing:.01em}
+  .turn .s{font-style:italic;color:#eaa987}
+  .sig{margin-top:2.4rem;color:var(--dim);font-size:.78rem;letter-spacing:.05em;border-top:1px solid var(--line);padding-top:1rem}
+  .sig .t{font-family:"Newsreader",serif;font-style:italic;color:var(--ink);font-size:.95rem}
+  @media (prefers-reduced-motion: reduce){ .ln{opacity:1;transition:none} body::after,.count.pulse{animation:none} .head .blink{animation:none} }
 </style>
 </head>
 <body>
 <main>
-  <div class="feed" id="feed">
-    <div class="row scan" id="r-scan">סורק<span class="caret" id="caret"></span></div>
-  </div>
+  <div class="head">reading context<span class="blink">_</span></div>
+  <div class="feed" id="feed"></div>
 </main>
-
 <script>
 (function(){
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const feed = document.getElementById('feed');
-  const caret = document.getElementById('caret');
+  const sleep = ms => new Promise(r=>setTimeout(r, reduce?0:ms));
+  function add(html, cls){ const d=document.createElement('div'); d.className='ln '+(cls||''); d.innerHTML=html;
+    feed.appendChild(d); void d.offsetWidth; d.classList.add('show'); return d; }
 
-  // ---- read the reader's real context (nothing was told to us) ----
-  const now = new Date();
-  const h = now.getHours();
-  const days = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
-  const dayName = days[now.getDay()];
-  const isWeekend = (now.getDay() === 5 || now.getDay() === 6); // Fri/Sat
-  const hh = String(h).padStart(2,'0');
-  const mm = String(now.getMinutes()).padStart(2,'0');
-  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-                   (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  // ---------- context basics ----------
+  const now=new Date(), h=now.getHours(), pad=n=>String(n).padStart(2,'0');
+  const clock=`${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  let tz="",place=""; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; place=tz.split('/').pop().replace(/_/g,' '); }catch(e){}
+  const ua=navigator.userAgent;
+  let os="your system"; if(/Windows/i.test(ua))os="Windows"; else if(/Android/i.test(ua))os="Android";
+    else if(/iPhone|iPad|iPod/i.test(ua))os="iOS"; else if(/Mac OS X|Macintosh/i.test(ua))os="macOS"; else if(/Linux/i.test(ua))os="Linux";
+  let br="your browser"; if(/Edg\//.test(ua))br="Edge"; else if(/Chrome\//.test(ua))br="Chrome";
+    else if(/Firefox\//.test(ua))br="Firefox"; else if(/Safari\//.test(ua)&&!/Chrome/.test(ua))br="Safari";
 
-  // return-visit count (degrades gracefully where storage is blocked)
-  let visit = 1;
-  try{
-    const k='mirror_visits';
-    visit = (parseInt(localStorage.getItem(k)||'0',10))+1;
-    localStorage.setItem(k, String(visit));
-  }catch(e){ visit = 1; }
+  // ---------- fingerprint ----------
+  const cyrb53=(s,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
+    h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);
+    return (4294967296*(2097151&h2)+(h1>>>0)).toString(16).padStart(13,'0');};
+  function canvasFP(){try{const c=document.createElement('canvas');const x=c.getContext('2d');x.textBaseline='top';x.font="16px Arial";
+    x.fillStyle='#f60';x.fillRect(125,1,62,20);x.fillStyle='#069';x.fillText('Mirror\u26A1\u2728',2,15);x.fillStyle='rgba(102,204,0,.7)';x.fillText('Mirror\u26A1\u2728',4,17);return c.toDataURL();}catch(e){return'na';}}
+  let gpu="";
+  function webglFP(){try{const c=document.createElement('canvas');const gl=c.getContext('webgl')||c.getContext('experimental-webgl');if(!gl)return'na';
+    const d=gl.getExtension('WEBGL_debug_renderer_info');const r=d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);const v=d?gl.getParameter(d.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR);gpu=String(r||'');return v+'/'+r;}catch(e){return'na';}}
+  const raw=[canvasFP(),webglFP(),screen.width+'x'+screen.height+'@'+(window.devicePixelRatio||1),tz,navigator.language,
+    navigator.hardwareConcurrency||'',navigator.deviceMemory||'',ua].join('|');
+  const fp=cyrb53(raw).toUpperCase();
+  const fpGroup=fp.replace(/(.{4})/g,'$1 ').trim();
+  async function isBrave(){try{return !!(navigator.brave&&await navigator.brave.isBrave());}catch(e){return false;}}
 
-  // ---- context line by hour ----
-  let context;
-  if (h>=22 || h<5)        context = "ההגנות שלך נמוכות עכשיו.";
-  else if (h<9)            context = "הקפה עוד לא תפס.";
-  else if (h<12)           context = "אמצע הבוקר. מישהו משלם לך על הזמן הזה.";
-  else if (h<15)           context = "אמצע היום. הדופמין נמוך.";
-  else if (h<19)           context = "אחר הצהריים. אתה אמור לעשות עכשיו משהו אחר.";
-  else                     context = "הערב כמעט נגמר, ואתה עדיין כאן.";
-
-  // ---- a randomized observation (feels alive, two readers differ) ----
-  const subj = ["משהו","הדף הזה","הקוד הזה","מישהו"];
-  const verb = ["זיהה","חישב","ידע","מדד","חזה"];
-  const obj  = ["את הרגע הזה","את הסקרנות שלך","את החולשה הקטנה","שתפתח את זה דווקא עכשיו"];
-  const tail = ["שלוש שניות לפני שזיהית בעצמך.","עוד לפני שקראת את המשפט הזה.","ברגע שהמסך נדלק.","בדיוק כשהיד שלך כבר זזה."];
-  const pick = a => a[Math.floor(Math.random()*a.length)];
-  const obsClean = `${pick(subj)} ${pick(verb)} <span class="em">${pick(obj)}</span>. ${pick(tail)}`;
-
-  const deviceLine = isMobile
-    ? "ואתה קורא ספר על המסך — מהמסך."
-    : "ואתה קורא את זה כשעוד חלון פתוח לידך.";
-
-  const weekendLine = isWeekend
-    ? "סוף שבוע. גם עכשיו לא ממש מנותק."
-    : null;
-
-  const returnLine = (visit>1)
-    ? `וזו לא הפעם הראשונה שלך כאן${visit>=3 ? ' היום' : ''}.`
-    : null;
-
-  // ---- build the ordered script ----
-  const rows = [];
-  rows.push({cls:'data', html:`<span class="k">[</span> יום ${dayName} <span class="k">·</span> ${hh}:${mm} <span class="k">]</span>`});
-  rows.push({cls:'obs',  html:context});
-  rows.push({cls:'obs',  html:obsClean});
-  rows.push({cls:'obs',  html:deviceLine});
-  if (weekendLine) rows.push({cls:'obs', html:weekendLine});
-  if (returnLine)  rows.push({cls:'obs', html:returnLine});
-  rows.push({cls:'live', html:`אתה כאן כבר <b id="sec">0</b> שניות.`, live:true});
-  rows.push({turn:true, html:`לא ניחשתי עליך כלום.<br><span class="strong">קראתי רק את מה שכבר היה שם</span> — השעה, המכשיר, הרגע.<br>זה כל מה שצריך.`});
-  rows.push({sig:true, html:`<span class="title">Mirror</span> — הקוד שג'ף כתב ב-3 לפנות בוקר.<br>מתוך «בין רצון לצורך».`});
-
-  // ---- reveal sequentially ----
-  let i = 0;
-  function addRow(r){
-    const el = document.createElement('div');
-    el.className = 'row ' + (r.turn ? 'turn' : r.sig ? 'sig' : r.cls || '');
-    el.innerHTML = r.html;
-    feed.appendChild(el);
-    // force reflow then show
-    void el.offsetWidth;
-    el.classList.add('show');
-    if (r.live) startTimer();
-  }
-  function step(){
-    if (i >= rows.length){ caret.style.display='none'; return; }
-    addRow(rows[i]);
-    const r = rows[i];
-    i++;
-    const delay = reduce ? 0 : (r.turn ? 1300 : r.sig ? 900 : 850);
-    setTimeout(step, delay);
+  // ---------- attention trap ----------
+  function attention(numEl){
+    return new Promise(resolve=>{
+      let away=false, leftCount=0, leftAt=0, awayMs=0, done=false, rem=30;
+      function setAway(v){ if(v&&!away){away=true;leftCount++;leftAt=Date.now();}
+        else if(!v&&away){away=false;awayMs+=Date.now()-leftAt; if(!done) finish(false);} }
+      const onVis=()=>setAway(document.hidden), onBlur=()=>setAway(true), onFocus=()=>setAway(false);
+      document.addEventListener('visibilitychange',onVis); window.addEventListener('blur',onBlur); window.addEventListener('focus',onFocus);
+      numEl.textContent=rem;
+      const t=setInterval(()=>{ if(done)return; rem--; numEl.textContent=Math.max(rem,0); if(rem<=0) finish(true); },1000);
+      function finish(held){ if(done)return; done=true; clearInterval(t);
+        document.removeEventListener('visibilitychange',onVis); window.removeEventListener('blur',onBlur); window.removeEventListener('focus',onFocus);
+        resolve({held,leftCount,away:Math.max(1,Math.round(awayMs/1000))}); }
+    });
   }
 
-  let secs = 0;
-  function startTimer(){
-    const out = document.getElementById('sec');
-    if(!out) return;
-    setInterval(()=>{ secs++; out.textContent = secs; }, 1000);
-  }
+  // ---------- orchestration ----------
+  (async function run(){
+    await sleep(700);
+    add(`<span class="acc">${clock}</span> <span class="dim">·</span> ${br} on ${os} <span class="dim">·</span> ${place||tz}`);
+    await sleep(950);
+    add(`<span class="dim">You expected all that. A page sees the obvious.</span>`);
+    await sleep(1100);
+    add(`Here is what you didn't.`);
+    await sleep(1500);
 
-  // remove the "scanning" caret line content after first real row appears
-  function begin(){
-    const firstDelay = reduce ? 0 : 1100;
-    setTimeout(()=>{
-      const scan = document.getElementById('r-scan');
-      if(scan){ scan.classList.add('show'); }
-      setTimeout(step, reduce ? 0 : 600);
-    }, 50);
-    // animate the scanning dots
-    if(!reduce){
-      let d=0; const sEl=document.getElementById('r-scan');
-      const dots=setInterval(()=>{
-        d=(d+1)%4;
-        if(sEl) sEl.firstChild.textContent = 'סורק' + '.'.repeat(d);
-        if(i>0){ clearInterval(dots); }
-      },350);
+    // ACT 1 — attention
+    add(`<span class="task">A test. Don't switch tabs. Don't reach for your phone.<br>Thirty seconds. Prove the screen doesn't own you.</span>`);
+    await sleep(1200);
+    const num=add(`<div class="count pulse">30</div>`).querySelector('.count');
+    const res=await attention(num);
+    num.classList.remove('pulse');
+    await sleep(400);
+    if(res.held){
+      num.style.color='var(--accent)';
+      add(`<span class="verdict held">Thirty seconds. You held — most don't reach ten.<br>But you felt the pull. That pull is the whole book.</span>`);
+    }else{
+      num.style.color='var(--red)';
+      const times = res.leftCount>1 ? `${res.leftCount} times` : `once`;
+      add(`<span class="verdict caught">You left ${times}. Back after ${res.away}s.<br>I couldn't keep you still for thirty seconds.</span>`);
     }
-  }
-  document.getElementById('r-scan').classList.add('show');
-  begin();
+    await sleep(2600);
+
+    // ACT 2 — anonymity (breathing room + a transition beat before it begins)
+    add(`<span class="dim">That was the part you could feel. Here's the part you can't.</span>`);
+    await sleep(2200);
+
+    add(`When you want to disappear, you clear your history. Open a private window. Maybe a VPN.`);
+    await sleep(1700);
+    add(`<span class="dim">None of that touches this. It isn't stored anywhere — it's your machine itself:</span>`);
+    await sleep(700);
+    const traits=[br,os,res,(gpu&&!/^na$/i.test(gpu)&&gpu.length<48?gpu:null),place].filter(Boolean).join(' · ');
+    add(`<span class="gpu">${traits}</span>`);
+    await sleep(1100);
+    add(`Maybe a few hundred people share that exact mix. The number below narrows it to one — you:`);
+    await sleep(600);
+    add(`<div class="hash">${fpGroup}</div>`);
+    await sleep(1400);
+    const brave = await isBrave();
+    add(`Clear your cookies — it stays. Private mode — it stays. New email, new account, new VPN — it stays.`);
+    await sleep(1700);
+    if(brave){
+      add(`<span class="acc">There was never a fresh start.</span> Your browser fights this harder than most — but on the machines around you, the number never moves. You were never anonymous. You only felt it.`);
+    }else{
+      add(`<span class="acc">There was never a fresh start.</span> Every time you thought you began clean, you were still this number. To them you never logged out — you were never anonymous. You only felt it.`);
+    }
+    await sleep(2400);
+
+    // turn + sig
+    add(`<div class="turn">None of this was hacked.<br><span class="s">The attention you couldn't hold, the signature you can't shed</span> — every app you open already has both.<br>They just never show you the screen.</div>`);
+    await sleep(1300);
+    add(`<div class="sig"><span class="t">Mirror</span> — the code Jeff wrote at 3 a.m.<br>From «Between Want and Need».</div>`);
+  })();
 })();
 </script>
 </body>
